@@ -19,8 +19,8 @@
 
 ![fansubkit Before / After Showcase](docs/assets/showcase_before_after.jpg)
 
-> **单图实测涵盖**：左图普通默认白字单薄细边 vs 右图 `fansubkit ass` 真实渲染输出——**资源圆体 Heavy 主字幕 + 角色代表色内描边 + 实黑外描边 + 底层柔和投影** · **多说话人自动分色**（主讲人与画外音拉开层级）· **情绪/吐槽多字体动态切换** · **左上角避让主 Logo 译者注释** · **真实 TTF/OTF `cmap` 缺字检测防豆腐块**。
->
+> **真实实战对照（左：日语原片 / 右：`fansubkit` 压制成片）**：上排展示高饱和双人电台画面下的**理芽代表色内描边 + 实黑外描边 + 柔影立体主字幕**与**左上角避让主 Logo 译者注释**；下排展示自带硬日字视频上的**花谱樱粉双层描边中文字幕精准避让贴合**与**点睛式译者注释**。
+> （仓库同时附带 `examples/generate_showcase.py`，可供本地离线合成测试图验字与调色。）
 > *展示图底图完全由脚本程序合成（零版权风险），可运行 `python examples/generate_showcase.py` 一键复现。*
 
 ---
@@ -229,4 +229,4 @@ fansubkit/
 - **特别致谢**：
   - [**`yjl9903/rajio`**](https://github.com/yjl9903/rajio)：感谢 `rajio` 提供的优秀结构化日语音视频校对与翻译会话模型；`fansubkit` 与其会话格式兼容，但**不包含任何 `rajio` 源码**，请按其协议另行安装（`npm i -g rajio`）。
   - [**`yjl9903/shiteharu`**](https://github.com/yjl9903/shiteharu)：感谢 `shiteharu`（Forge 排版哲学）对资源圆体白字粗黑边、双层描边、底层柔影与情绪换字视觉美学的启发。
-- **版权与隐私声明**：本仓库不包含任何受版权保护的视频原片、完整音轨、第三方字幕合集、个人 Cookie 或 API 密钥；展示图 `docs/assets/showcase_before_after.jpg` 完全由代码合成渲染。请在遵守创作者与平台二次创作规范的前提下使用本工具。
+- **版权与隐私声明**：本仓库不包含任何视频原片、音轨、第三方字幕合集、个人 Cookie 或 API 密钥；展示图 `docs/assets/showcase_before_after.jpg` 仅为工具排版效果对照演示，画面原素材版权归原权利方（KAMITSUBAKI STUDIO 等）所有。请在遵守创作者与平台二次创作规范的前提下使用本工具。

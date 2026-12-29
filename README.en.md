@@ -17,8 +17,8 @@
 
 ![fansubkit Before / After Showcase](docs/assets/showcase_before_after.jpg)
 
-> **Left (Plain SRT)** vs **Right (`fansubkit ass` output)**: **Resource Han Rounded CN Heavy + colored signature inner stroke + crisp black outer stroke + subtle soft shadow** · **Automatic multi-speaker color routing** (hosts vs. silver-gray staff) · **Expressive multi-font emotion cue** · **Top-left logo-safe translator note** · **TrueType `cmap` missing-glyph protection**.
->
+> **Real-world fansub output (Left: Original Japanese / Right: `fansubkit` Output)**: Top row shows **signature colored inner stroke + crisp black outer stroke + subtle soft shadow** cutting cleanly through a high-saturation dual-host radio frame alongside a **logo-safe top-left translator note**; bottom row shows **precise hardsub avoidance** above baked-in Japanese captions with **KAF sakura-pink dual-stroke styling** and a concise cultural note.
+> (You can also run `examples/generate_showcase.py` locally to synthesize offline typography test cards.)
 > *Background is 100% procedurally generated (zero copyrighted footage). Reproduce locally with `python examples/generate_showcase.py`.*
 
 ---
@@ -156,4 +156,4 @@ Copy [`skills/fansubkit/`](skills/fansubkit/) into your AI coding agent's skills
 - **Credits & Attribution**:
   - [**`yjl9903/rajio`**](https://github.com/yjl9903/rajio) for its structured Japanese subtitle proofreading/translation workflow & session format (`fansubkit` interoperates with `rajio` sessions while shipping zero `rajio` source code — install `rajio` separately via `npm i -g rajio`).
   - [**`yjl9903/shiteharu`**](https://github.com/yjl9903/shiteharu) (Forge) for inspiring the Resource Han Rounded CN Heavy aesthetic, layered outer strokes, soft shadows, and expressive emotion font switching.
-- **Copyright Notice**: This repository contains no copyrighted footage, raw audio archives, third-party subtitle packs, cookies, or API keys. All showcase visuals are procedurally synthesized.
+- **Copyright Notice**: This repository contains no raw video/audio archives, third-party subtitle packs, cookies, or API keys. The Before/After preview frames in `docs/assets/showcase_before_after.jpg` are shown solely for subtitle typography demonstration; original frame rights belong to their respective creators (KAMITSUBAKI STUDIO, etc.).
