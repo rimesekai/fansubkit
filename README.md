@@ -109,10 +109,14 @@ fansubkit init persona  --out personas/my_group.md
 需要 Python `>= 3.10` 和系统 PATH 中的 `ffmpeg` / `ffprobe`。
 
 ```bash
+# 方式 A：无需 clone 仓库，用 uv 一行全局安装（推荐）
+uv tool install git+https://github.com/rimesekai/fansubkit.git
+
+# 方式 B：克隆仓库本地开发 / 按需安装可选功能组
 git clone https://github.com/rimesekai/fansubkit.git
 cd fansubkit
 
-# 核心安装包（零重型依赖，支持 ass / clip / init / asr import / qa align & resync）
+# 核心安装包（零重型依赖，支持 ass / preview / clip / init / context / fonts / doctor / asr import / qa align & resync）
 pip install -e .
 
 # 按需安装可选功能组：
@@ -127,16 +131,19 @@ pip install -e ".[all]"      # 全部安装
 > npm install -g rajio
 > ```
 
-### 2. 下载免费商用字体（SIL OFL 1.1）
+### 2. 一键下载免费商用字体（SIL OFL 1.1）与环境自检
 
-仓库不包含大体积二进制字体文件；运行自带零依赖脚本即可一键拉取全部 **8 款 SIL OFL 1.1 免费商用字体**（资源圆体 Heavy/Bold、思源宋体 Heavy、风雅宋、源界明朝、悠哉体、马善政楷书、龙珠体）：
+仓库不包含大体积二进制字体文件；直接使用内置 `fansubkit fonts` 命令即可一键拉取全部 **8 款 SIL OFL 1.1 免费商用字体**，并用 `fansubkit doctor` 体检环境：
 
 ```bash
 # 查看字体清单与开源授权
-python scripts/download_fonts.py --list
+fansubkit fonts list
 
-# 下载到 ./fonts 目录（国内可加 --mirror https://ghfast.top/）
-python scripts/download_fonts.py --dir fonts
+# 一键下载到 ./fonts 目录（国内可加 --mirror https://ghfast.top/）
+fansubkit fonts download --dir fonts
+
+# 体检 ffmpeg / 8 款字体 / 可选扩展 / GPU / rajio 就绪状态
+fansubkit doctor --fonts-dir fonts
 ```
 
 ### 3. 一键体验示例排版与 Before/After 生成器
@@ -162,10 +169,14 @@ python examples/generate_showcase.py
 | 命令 | 作用 | 示例 |
 | --- | --- | --- |
 | `fansubkit ass` | 生成双层描边柔影、多角色分色与多情绪字体 ASS | `fansubkit ass --srt sub.zh.srt --preset examples/presets/kamitsubaki_vwp.json --notes notes.json --out styled.ass` |
+| `fansubkit preview` | 1 秒精确 PTS 单帧 / 多时间点字幕样式预览图 | `fansubkit preview --video clip.mp4 --ass styled.ass --at 01:25,02:49 --out preview.jpg` |
 | `fansubkit clip cut` | 帧精确多段切片与无损拼接 | `fansubkit clip cut --src vod.mp4 --parts "00:05:10-00:06:40" --out clip.mp4` |
 | `fansubkit clip burn` | 跨平台安全 `fontsdir` 压制 + 2×2 抽帧验收 | `fansubkit clip burn --video clip.mp4 --ass styled.ass --fonts-dir fonts --out export.mp4 --qa-out qa.jpg` |
 | `fansubkit clip init` | 从整期会话与 `plan.json` 初始化切片工作区 | `fansubkit clip init --episode-session sessions/ep01 --plan plan.json --sessions-root sessions` |
 | `fansubkit init` | 生成 `preset` / `glossary` / `persona` 空白模板 | `fansubkit init glossary --out glossaries/my_oshi.md` |
+| `fansubkit context` | 按 `--cast` 切片术语与人设（离线 `rajio` 或紧凑实时同传） | `fansubkit context --glossary examples/glossaries/kamitsubaki.md --persona examples/personas/kamitsubaki.md --cast 理芽,Guiano --mode offline --whisper-prompt` |
+| `fansubkit fonts` | 列出或一键下载 8 款 SIL OFL 1.1 商用免费字体 | `fansubkit fonts download --dir fonts` |
+| `fansubkit doctor` | 体检 `ffmpeg` / 字体 / 可选扩展 / GPU / `rajio` 环境 | `fansubkit doctor --fonts-dir fonts` |
 | `fansubkit asr serve` | 启动本地 OpenAI 兼容 Whisper GPU 服务 | `fansubkit asr serve --model turbo --port 8123` |
 | `fansubkit asr import` | 将词级 Whisper JSON 导入 `.srt` 或 `rajio` | `fansubkit asr import --transcript transcript.json --format srt --out sub.ja.srt` |
 | `fansubkit asr diarize` | 基于 WeSpeaker ONNX 对人声轨做说话人分离 | `fansubkit asr diarize --audio vocals.wav --segments transcript.json --speakers "A,B" --out diarize.json` |
@@ -225,8 +236,16 @@ fansubkit/
 
 ---
 
-## 文档、致谢与版权说明
+## 后续规划（Roadmap · v0.2.0）
 
+- [ ] **轻量本地浏览器审片对照台（`fansubkit loupe`，借鉴 `shiteharu/Loupe`）**：原片与成片同步逐帧对照、实时热重载编辑 `events.json` / `notes.json`、缺字与安全区越界高亮预警；
+- [ ] **原字幕视觉采样辅助**：针对自带硬日字的视频，自动吸取原字幕区域颜色、字号高度与安全避让框，辅助生成视觉同构的 `events.json` 初稿。
+
+---
+
+## 姊妹项目与致谢
+
+- **姊妹项目（Agent-Native 本地化套件）**：[**`rimesekai/mangakit`**](https://github.com/rimesekai/mangakit) — 无损漫画去字、气泡探测、OpenType 竖排渲染与像素级质检工具链。
 - **实战避坑与调参指南**：[中文版 `docs/FIELD_GUIDE.md`](docs/FIELD_GUIDE.md) | [English `docs/FIELD_GUIDE.en.md`](docs/FIELD_GUIDE.en.md)
 - **开源协议**：本项目全部原创代码与文档采用 [MIT License](LICENSE)。
 - **特别致谢**：

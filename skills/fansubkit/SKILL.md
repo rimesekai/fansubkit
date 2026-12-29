@@ -140,11 +140,14 @@ Inspect `exports/clip_qa_2x2.jpg` visually to verify font loading, contrast, zer
   2. Replace media and run `fansubkit qa resync` to sync `session.toml` media fingerprint & audio metadata losslessly.
   3. Run `fansubkit qa align` to map the extended tail from full-episode word-level timestamps using multi-anchor offset measurement.
 
-## Hard-Earned Pitfalls
+## Hard-Earned Pitfalls & Visual Matching Rules
 
 Read [`docs/FIELD_GUIDE.en.md`](../../docs/FIELD_GUIDE.en.md) / [`docs/FIELD_GUIDE.md`](../../docs/FIELD_GUIDE.md) before tuning parameters or debugging FFmpeg/Windows issues:
+- **Source-Caption Visual Matching (Mandatory when source has baked-in Japanese captions/signs)**: Whenever the raw video already contains stylized hardsubbed Japanese text or on-screen graphics, inspect frames first (`fansubkit preview` or contact sheet) and match the translated Chinese subtitle/sign as closely as possible to the source's **font family** (`round` / `mincho` / `diamond` / `casual` / `brush` / `marker` / `fracture`), **proportional scale/size**, **fill color**, **stroke width & color**, **shadow/glow style**, and **tilt/alignment** via `events.json` so it looks native rather than pasted on.
+- Run `fansubkit doctor` to verify FFmpeg, 8 open-source fonts (`fansubkit fonts download`), optional extras, and GPU readiness up front.
+- Use `fansubkit context --glossary ... --persona ... --cast ... --mode offline|live` to slice your fandom pack by episode cast instead of stuffing unrelated members into the prompt.
+- Use `fansubkit preview --video ... --ass ... --at 01:25,02:49 --out preview.jpg` (encapsulates `-ss <t-2> -copyts -i ... -ss <t>`) to verify placement and visual matching in 1 second before full burn.
 - Use **Plan B crisp thin outer black** (`outline: 3.4`, `outer_outline.width: 5.0`, `soft_shadow alpha: "C0", spread: 7, blur: 5`) for horizontal multi-speaker shows; heavy `7.5+` strokes muddy dense CJK text.
 - Separate staff/off-screen voices with white fill + silver-gray stroke (`#8D96A0`).
-- Never preview an ASS frame with leading `-ss` without `-copyts` (PTS resets to 0 and shifts subtitles).
 - On Windows PowerShell 5.1, always use `-LiteralPath` for filenames containing `[video_id]` brackets.
 - Export YouTube `cookies.txt` from a fresh incognito window and close it immediately to prevent rapid session-rotation expiry.

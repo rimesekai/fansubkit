@@ -122,3 +122,13 @@ If you already translated most of a `rajio` session and then decide to extend th
 1. **5 fps Avatar Light-Up Verification (`fansubkit qa lights`)**: Audio-only diarization still misassigns 5%–10% of overlapping laughs and quick interjections. Whenever the stream shows active-speaker avatar highlights or audio indicators, run `fansubkit qa lights --regions-config <rois.json>` to cross-verify every subtitle cue down to **0 mismatches**.
 2. **Direct Listening for Gaps > 3s**: Whenever a transcript shows a suspicious `> 3s` silence or abrupt topic jump, don't guess — extract a 30–60s `.mp3` slice with `ffmpeg` and listen directly (or pass it to a multimodal audio-capable agent) to recover quiet ad-libs filtered out by VAD.
 3. **Contact Sheet First for Official Shorts**: If the source video already has Japanese telops/on-screen captions, dump a `1fps` contact sheet first to catch proper nouns ASR missed and plan safe subtitle Y-offsets before rendering.
+
+---
+
+## 8. Source-Caption Visual Matching Principle
+
+When the raw video already contains **stylized baked-in Japanese captions or on-screen telops**, avoid stamping a single generic subtitle style over everything. Instead, match the source caption's visual grammar via `events.json` so translated subtitles look native:
+
+1. **Match the Font Family**: Rounded telops → `round` / `round_bold`; serif/dramatic emphasis → `mincho` or `diamond`; cute handwritten notes → `casual`; bold brush declarations → `brush`; punchy variety markers → `marker`; horror/shattered shock → `fracture`.
+2. **Match Scale & Proportions**: Keep translated subtitles visually balanced with the original caption (`0.78×–0.95×` when stacked neatly above baked-in Japanese text; matched visual weight for on-screen sign translations).
+3. **Match Fill, Stroke, Shadow & Tilt**: Align fill color, inner/outer stroke thickness, soft-shadow glow, and alignment/rotation — then verify in 1 second using `fansubkit preview --video raw.mp4 --srt sub.zh.srt --events events.json --at 00:34.5 --out check.jpg`.

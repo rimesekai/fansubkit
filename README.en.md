@@ -129,10 +129,14 @@ python examples/generate_showcase.py
 | Command | Purpose | Example |
 | --- | --- | --- |
 | `fansubkit ass` | Render expressive multi-font dual-stroke ASS | `fansubkit ass --srt sub.zh.srt --preset examples/presets/kamitsubaki_vwp.json --notes notes.json --out styled.ass` |
+| `fansubkit preview` | 1-second exact-PTS single/grid subtitle preview | `fansubkit preview --video clip.mp4 --ass styled.ass --at 01:25,02:49 --out preview.jpg` |
 | `fansubkit clip cut` | Frame-accurate multi-segment cutting & concat | `fansubkit clip cut --src vod.mp4 --parts "00:05:10-00:06:40" --out clip.mp4` |
 | `fansubkit clip burn` | Safe cross-platform ASS burn + 2×2 QA sheet | `fansubkit clip burn --video clip.mp4 --ass styled.ass --fonts-dir fonts --out export.mp4 --qa-out qa.jpg` |
 | `fansubkit clip init` | Initialize clip session & mapped word timestamps | `fansubkit clip init --episode-session sessions/ep01 --plan plan.json --sessions-root sessions` |
 | `fansubkit init` | Scaffold `preset`, `glossary`, or `persona` starter | `fansubkit init persona --out personas/my_oshi.md` |
+| `fansubkit context` | Slice Glossary + Persona by `--cast` (`offline`/`live`) | `fansubkit context --glossary examples/glossaries/kamitsubaki.md --persona examples/personas/kamitsubaki.md --cast RIM,Guiano --mode live` |
+| `fansubkit fonts` | List or download the 8 SIL OFL 1.1 emotion fonts | `fansubkit fonts download --dir fonts` |
+| `fansubkit doctor` | Check FFmpeg, 8 fonts, optional extras, GPU & `rajio` | `fansubkit doctor --fonts-dir fonts` |
 | `fansubkit asr serve` | Launch local Blackwell-safe Whisper API server | `fansubkit asr serve --model turbo --port 8123` |
 | `fansubkit asr import` | Import word-level Whisper JSON to `.srt` or `rajio` | `fansubkit asr import --transcript transcript.json --format srt --out sub.ja.srt` |
 | `fansubkit asr diarize` | Run WeSpeaker ONNX diarization on vocals | `fansubkit asr diarize --audio vocals.wav --segments transcript.json --speakers "A,B" --out diarize.json` |
@@ -152,8 +156,16 @@ Copy [`skills/fansubkit/`](skills/fansubkit/) into your AI coding agent's skills
 
 ---
 
-## Documentation, Credits & License
+## Roadmap (v0.2.0)
 
+- [ ] **Local Browser Review Loupe (`fansubkit loupe`, inspired by `shiteharu/Loupe`)**: frame-synced Before/After scrubbing, live hot-reload for `events.json` / `notes.json`, and visual missing-glyph / safe-area overlays.
+- [ ] **Source-Caption Visual Sampler**: sample color, stroke width, and bounding boxes from baked-in Japanese telops to bootstrap visually matched `events.json` overrides.
+
+---
+
+## Sister Project, Documentation & License
+
+- **Sister Project (Agent-Native Localization Suite)**: [**`rimesekai/mangakit`**](https://github.com/rimesekai/mangakit) — Lossless comic cleaning, bubble detection, OpenType vertical rendering, and pixel-level QC toolkit.
 - **Field Guide (Pitfalls & Recipes)**: [English `docs/FIELD_GUIDE.en.md`](docs/FIELD_GUIDE.en.md) | [简体中文 `docs/FIELD_GUIDE.md`](docs/FIELD_GUIDE.md)
 - **License**: Released under the [MIT License](LICENSE).
 - **Credits & Attribution**:
