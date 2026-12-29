@@ -17,9 +17,12 @@
 
 ![fansubkit Before / After Showcase](docs/assets/showcase_before_after.jpg)
 
-> **Real-world fansub output (Left: Original Japanese / Right: `fansubkit` Output)**: Top row shows **signature colored inner stroke + crisp black outer stroke + subtle soft shadow** cutting cleanly through a high-saturation dual-host radio frame alongside a **logo-safe top-left translator note**; bottom row shows **precise hardsub avoidance** above baked-in Japanese captions with **KAF sakura-pink dual-stroke styling** and a concise cultural note.
+> **Real-world fansub output (Left: Original Japanese / Right: `fansubkit` Output)**:
+> - **Top row (high-saturation dual-host radio)**: signature colored inner stroke + crisp black outer stroke + subtle soft shadow with a logo-safe top-left translator note;
+> - **Middle row (hardsubbed Japanese video)**: KAF sakura-pink dual-stroke caption aligned cleanly above baked-in Japanese text plus a concise cultural note;
+> - **Bottom row (9:16 vertical Shorts × 2)**: left shows on-screen title translation + `mincho` expressive emotion font switch; right shows large hardsub avoidance + bottom translator note.
+>
 > (You can also run `examples/generate_showcase.py` locally to synthesize offline typography test cards.)
-> *Background is 100% procedurally generated (zero copyrighted footage). Reproduce locally with `python examples/generate_showcase.py`.*
 
 ---
 
