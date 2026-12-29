@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+
+# Downloaded font binaries (use scripts/download_fonts.py)
+fonts/*.ttf
+fonts/*.otf
+fonts/*.ttc
+fonts/*.woff*
+
+# Media & secrets
+.env
+.env.local
+cookies.txt
+*.cookies.txt
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.opus
+*.flac
+*.onnx
+*.ckpt
+
+# Local demo/scratch outputs
+examples/out/
+.DS_Store
+Thumbs.db

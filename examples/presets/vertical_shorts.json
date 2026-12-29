@@ -1,0 +1,78 @@
+{
+  "name": "vertical-shorts",
+  "description": "9:16 vertical Shorts / Reels / TikTok preset (1080x1920) with large readable Resource Han Rounded CN Heavy typography, safe bottom margin above platform UI, and subtle soft shadow.",
+  "layout": "vertical",
+  "play_res_x": 1080,
+  "play_res_y": 1920,
+  "default_fontsize": 84,
+  "default_margin_v": 240,
+  "default_margin_l": 48,
+  "default_margin_r": 48,
+  "default_outline": 3.6,
+  "max_width": 960,
+  "default_soft_shadow": {
+    "color": "000000",
+    "alpha": "B0",
+    "spread": 9,
+    "blur": 7,
+    "x": 0,
+    "y": 3
+  },
+  "default_outer_outline": {
+    "color": "000000",
+    "width": 5.5
+  },
+  "note_style": {
+    "style": "TopNote",
+    "align": 8,
+    "pos": [540, 320],
+    "fontsize": 36,
+    "color": "FFF6D6",
+    "outline_color": "22262E",
+    "outline": 3.0,
+    "shadow": 0,
+    "max_width": 920,
+    "outer_outline": null,
+    "soft_shadow": {
+      "color": "000000",
+      "alpha": "98",
+      "spread": 7,
+      "blur": 6,
+      "x": 0,
+      "y": 2
+    }
+  },
+  "speaker_aliases": {
+    "SpeakerA": "Main",
+    "SpeakerB": "Guest"
+  },
+  "speaker_styles": {
+    "Main": {
+      "role": "round",
+      "fontsize": 84,
+      "max_width": 960,
+      "color": "FFFFFF",
+      "outline_color": "4DA6FF",
+      "outline": 3.6,
+      "outer_outline": {"color": "000000", "width": 5.5}
+    },
+    "Guest": {
+      "role": "round",
+      "fontsize": 84,
+      "max_width": 960,
+      "color": "FFFFFF",
+      "outline_color": "FF85B3",
+      "outline": 3.6,
+      "outer_outline": {"color": "000000", "width": 5.5}
+    },
+    "Staff": {
+      "role": "round",
+      "fontsize": 76,
+      "max_width": 960,
+      "color": "FFFFFF",
+      "outline_color": "8D96A0",
+      "outline": 3.4,
+      "outer_outline": {"color": "000000", "width": 5.0}
+    }
+  }
+}
