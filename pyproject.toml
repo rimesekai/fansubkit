@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fansubkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "End-to-end Agent-Native VTuber & Japanese radio fansub toolkit: expressive ASS rendering, lossless clipping/burning, 3-tier free ASR, and multimodal QA."
 readme = "README.md"
 license = { file = "LICENSE" }

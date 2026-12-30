@@ -13,7 +13,9 @@ from fansubkit.clip import register_clip_subcommand
 from fansubkit.context import register_context_subcommand
 from fansubkit.doctor import register_doctor_subcommand
 from fansubkit.fonts import register_fonts_subcommand
+from fansubkit.loupe import register_loupe_subcommand
 from fansubkit.preview import register_preview_subcommand
+from fansubkit.sampler import register_sample_subcommand
 from fansubkit.templates import register_init_subcommand
 
 
@@ -63,6 +65,8 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     register_ass_subcommand(subparsers)
     register_preview_subcommand(subparsers)
+    register_sample_subcommand(subparsers)
+    register_loupe_subcommand(subparsers)
     register_clip_subcommand(subparsers)
     register_init_subcommand(subparsers)
     register_context_subcommand(subparsers)

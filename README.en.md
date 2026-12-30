@@ -129,6 +129,8 @@ python examples/generate_showcase.py
 | Command | Purpose | Example |
 | --- | --- | --- |
 | `fansubkit ass` | Render expressive multi-font dual-stroke ASS | `fansubkit ass --srt sub.zh.srt --preset examples/presets/kamitsubaki_vwp.json --notes notes.json --out styled.ass` |
+| `fansubkit loupe` | Local browser review loupe with live hot-reload | `fansubkit loupe --video clip.mp4 --srt sub.zh.srt --preset examples/presets/kamitsubaki_vwp.json` |
+| `fansubkit sample` | Sample source-caption colors, stroke, height & Y-pos | `fansubkit sample --video clip.mp4 --at 00:34.5 --placement above` |
 | `fansubkit preview` | 1-second exact-PTS single/grid subtitle preview | `fansubkit preview --video clip.mp4 --ass styled.ass --at 01:25,02:49 --out preview.jpg` |
 | `fansubkit clip cut` | Frame-accurate multi-segment cutting & concat | `fansubkit clip cut --src vod.mp4 --parts "00:05:10-00:06:40" --out clip.mp4` |
 | `fansubkit clip burn` | Safe cross-platform ASS burn + 2×2 QA sheet | `fansubkit clip burn --video clip.mp4 --ass styled.ass --fonts-dir fonts --out export.mp4 --qa-out qa.jpg` |
@@ -156,10 +158,11 @@ Copy [`skills/fansubkit/`](skills/fansubkit/) into your AI coding agent's skills
 
 ---
 
-## Roadmap (v0.2.0)
+## What's New in v0.2.0
 
-- [ ] **Local Browser Review Loupe (`fansubkit loupe`, inspired by `shiteharu/Loupe`)**: frame-synced Before/After scrubbing, live hot-reload for `events.json` / `notes.json`, and visual missing-glyph / safe-area overlays.
-- [ ] **Source-Caption Visual Sampler**: sample color, stroke width, and bounding boxes from baked-in Japanese telops to bootstrap visually matched `events.json` overrides.
+- [x] **Local Browser Review Loupe (`fansubkit loupe`, inspired by `shiteharu/Loupe`)**: zero-build vanilla SPA for frame-synced split-slider / side-by-side Before/After scrubbing, live hot-reload editing of `events.json` / `notes.json`, missing-glyph & CPS warnings, in-UI source caption sampling, and one-click `.ass` export.
+- [x] **Source-Caption Visual Sampler (`fansubkit sample`)**: detects/samples baked-in Japanese telop fill color, outline color, pixel height, and safe non-overlapping Y-coordinate to emit ready-to-paste `events.json` snippets.
+- [x] **Real-Frame Showcase Mode (`examples/generate_showcase.py --mode real`)**: compose clean light-card Before/After grids from your own real video frames.
 
 ---
 

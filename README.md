@@ -169,6 +169,8 @@ python examples/generate_showcase.py
 | 命令 | 作用 | 示例 |
 | --- | --- | --- |
 | `fansubkit ass` | 生成双层描边柔影、多角色分色与多情绪字体 ASS | `fansubkit ass --srt sub.zh.srt --preset examples/presets/kamitsubaki_vwp.json --notes notes.json --out styled.ass` |
+| `fansubkit loupe` | 本地浏览器审片对照台（实时编辑 `events`/`notes` + 热重载） | `fansubkit loupe --video clip.mp4 --srt sub.zh.srt --preset examples/presets/kamitsubaki_vwp.json` |
+| `fansubkit sample` | 从原片硬字幕自动采样字色/描边/字高/安全避让框 | `fansubkit sample --video clip.mp4 --at 00:34.5 --placement above` |
 | `fansubkit preview` | 1 秒精确 PTS 单帧 / 多时间点字幕样式预览图 | `fansubkit preview --video clip.mp4 --ass styled.ass --at 01:25,02:49 --out preview.jpg` |
 | `fansubkit clip cut` | 帧精确多段切片与无损拼接 | `fansubkit clip cut --src vod.mp4 --parts "00:05:10-00:06:40" --out clip.mp4` |
 | `fansubkit clip burn` | 跨平台安全 `fontsdir` 压制 + 2×2 抽帧验收 | `fansubkit clip burn --video clip.mp4 --ass styled.ass --fonts-dir fonts --out export.mp4 --qa-out qa.jpg` |
@@ -202,6 +204,12 @@ python examples/generate_showcase.py
 fansubkit/
 ├── src/fansubkit/
 │   ├── ass.py              # 多字体情绪 ASS 引擎（双层描边/柔影/预设/cmap 缺字保护）
+│   ├── loupe.py            # 本地浏览器审片对照台（实时热重载 + 滑动条/并排对比）
+│   ├── sampler.py          # 原字幕视觉样式采样器（字色/描边/字高/避让框）
+│   ├── preview.py          # PTS 精确单帧/网格字幕预览
+│   ├── context.py          # 按 --cast 切片术语与人设（离线/实时双模式）
+│   ├── fonts.py            # 内置 SIL OFL 1.1 字体清单与下载器
+│   ├── doctor.py           # 环境体检命令
 │   ├── clip.py             # 帧精确切片、跨平台烧录与 2×2 xstack 抽帧验收
 │   ├── templates.py        # `fansubkit init preset|glossary|persona` 模板生成器
 │   ├── asr_server.py       # 本地 RTX 50 系兼容 OpenAI-API Whisper 服务端
@@ -236,10 +244,11 @@ fansubkit/
 
 ---
 
-## 后续规划（Roadmap · v0.2.0）
+## 版本演进（v0.2.0 新增）
 
-- [ ] **轻量本地浏览器审片对照台（`fansubkit loupe`，借鉴 `shiteharu/Loupe`）**：原片与成片同步逐帧对照、实时热重载编辑 `events.json` / `notes.json`、缺字与安全区越界高亮预警；
-- [ ] **原字幕视觉采样辅助**：针对自带硬日字的视频，自动吸取原字幕区域颜色、字号高度与安全避让框，辅助生成视觉同构的 `events.json` 初稿。
+- [x] **轻量本地浏览器审片对照台（`fansubkit loupe`，借鉴 `shiteharu/Loupe`）**：零前端构建依赖的本地 HTTP + SPA 页面，支持原片与成片同步滑动条/并排对照、实时热重载编辑 `events.json` / `notes.json`、缺字与 CPS 预警、一键采样原字幕与导出 `.ass`；
+- [x] **原字幕视觉采样辅助（`fansubkit sample`）**：自动识别或按 `--roi` 采样原片硬日文字幕的填充色、描边色、字高与安全避让 Y 坐标，直接生成 `events.json` 覆写片段；
+- [x] **实拍展示图模式（`examples/generate_showcase.py --mode real`）**：支持传入自己的原片/成片截帧一键生成统一浅灰双栏对比卡片。
 
 ---
 

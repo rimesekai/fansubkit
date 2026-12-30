@@ -137,4 +137,4 @@
 1. **先看帧再定样式**：用 `fansubkit preview` 或 1fps 联系表先观察原日文字幕的视觉属性，再写入 `events.json`：
    - **字体家族对齐**：原片圆体 → `round` / `round_bold`；明朝/衬线/抒情强调 → `mincho` 或 `diamond`；手写软萌备注 → `casual`；粗毛笔/宣言 → `brush`；综艺爆点粗马克笔 → `marker`；恐怖/崩坏震颤字 → `fracture`。
    - **字号与比例协调**：中文字幕视觉高度与原日字保持协调（位于原硬日字正上方时通常为原字的 `0.78×–0.95×`，既不喧宾夺主也清晰好读；替代型/画内译字则尽量与原块体量一致）。
-   - **颜色、描边与形态对齐**：对齐原字的字心色、描边色/粗细（单边 vs 双层描边）、投影/柔影强度以及倾斜或对齐方向，并用 `fansubkit preview --video raw.mp4 --srt sub.zh.srt --events events.json --at 00:34.5 --out check.jpg` 1 秒验图微调。
+   - **颜色、描边与形态对齐**：对齐原字的字心色、描边色/粗细（单边 vs 双层描边）、投影/柔影强度以及倾斜或对齐方向。可以直接用 `fansubkit sample --video raw.mp4 --at 00:34.5` 自动采样生成 `events.json` 初稿，再配合 `fansubkit loupe` 实时拖动滑动条对照微调，或用 `fansubkit preview --video raw.mp4 --srt sub.zh.srt --events events.json --at 00:34.5 --out check.jpg` 1 秒验图。

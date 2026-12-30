@@ -596,8 +596,122 @@ def generate_showcase(fonts_dir: Path, out_path: Path) -> Path:
         return out_path
 
 
+def generate_real_showcase(
+    *,
+    before_paths: list[Path],
+    after_paths: list[Path],
+    out_path: Path,
+    fonts_dir: Path | None = None,
+) -> Path:
+    """Compose a clean light-card Before/After showcase from real video frames."""
+    if not before_paths or len(before_paths) != len(after_paths):
+        raise ValueError("Provide an equal, non-empty number of --before and --after frame images.")
+
+    pad_outer = 36
+    card_gap = 32
+    card_pad = 20
+    header_h = 54
+    header_gap = 16
+    row_gap = 18
+    sub_gap = 18
+    col_w = 1000
+
+    # Group landscape (w >= h) as full-width rows and portrait (h > w) in pairs
+    pairs = list(zip(before_paths, after_paths))
+    rows: list[list[tuple[Path, Path]]] = []
+    portrait_buf: list[tuple[Path, Path]] = []
+    for bp, ap in pairs:
+        with Image.open(bp) as im:
+            is_portrait = im.height > im.width
+        if is_portrait:
+            portrait_buf.append((bp, ap))
+            if len(portrait_buf) == 2:
+                rows.append(portrait_buf)
+                portrait_buf = []
+        else:
+            if portrait_buf:
+                rows.append(portrait_buf)
+                portrait_buf = []
+            rows.append([(bp, ap)])
+    if portrait_buf:
+        rows.append(portrait_buf)
+
+    # Calculate row heights
+    row_heights: list[int] = []
+    for row in rows:
+        if len(row) == 2:
+            sw = (col_w - sub_gap) // 2
+            row_heights.append(round(sw * 16 / 9))
+        else:
+            with Image.open(row[0][0]) as im:
+                ratio = im.height / max(1, im.width)
+            row_heights.append(round(col_w * ratio))
+
+    card_w = col_w + card_pad * 2
+    card_h = card_pad + header_h + header_gap + sum(row_heights) + row_gap * max(0, len(rows) - 1) + card_pad
+    canvas_w = pad_outer * 2 + card_w * 2 + card_gap
+    canvas_h = pad_outer * 2 + card_h
+
+    canvas = Image.new("RGB", (canvas_w, canvas_h), (244, 246, 249))
+    draw = ImageDraw.Draw(canvas)
+    hdr_font = _load_ui_font(fonts_dir or Path("."), "ResourceHanRoundedCN-Bold.ttf", 26)
+
+    def _paste_rounded(path: Path, x: int, y: int, w: int, h: int, radius: int = 10) -> None:
+        im = Image.open(path).convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+        canvas.paste(im, (x, y), mask)
+        draw.rounded_rectangle([x, y, x + w, y + h], radius=radius, outline=(214, 220, 230), width=2)
+
+    specs = [
+        (pad_outer, 0, "Before  (Original Japanese)", (234, 238, 244), (36, 44, 58)),
+        (pad_outer + card_w + card_gap, 1, "After  (fansubkit Output)", (228, 241, 254), (21, 96, 189)),
+    ]
+    for col_x, side_idx, title, hdr_bg, hdr_fg in specs:
+        x0, y0 = col_x, pad_outer
+        draw.rounded_rectangle([x0, y0, x0 + card_w, y0 + card_h], radius=18, fill=(255, 255, 255), outline=(221, 227, 236), width=2)
+        hx0, hy0 = x0 + card_pad, y0 + card_pad
+        hx1, hy1 = x0 + card_w - card_pad, hy0 + header_h
+        draw.rounded_rectangle([hx0, hy0, hx1, hy1], radius=12, fill=hdr_bg)
+        draw.text(((hx0 + hx1) // 2, (hy0 + hy1) // 2), title, font=hdr_font, fill=hdr_fg, anchor="mm")
+
+        cur_y = hy1 + header_gap
+        for row, rh in zip(rows, row_heights):
+            if len(row) == 2:
+                sw = (col_w - sub_gap) // 2
+                _paste_rounded(row[0][side_idx], hx0, cur_y, sw, rh)
+                _paste_rounded(row[1][side_idx], hx0 + sw + sub_gap, cur_y, sw, rh)
+            else:
+                _paste_rounded(row[0][side_idx], hx0, cur_y, col_w, rh)
+            cur_y += rh + row_gap
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path, format="JPEG", quality=91, optimize=True)
+    return out_path
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate fansubkit 16:9 Before/After showcase image.")
+    parser = argparse.ArgumentParser(description="Generate fansubkit Before/After showcase image.")
+    parser.add_argument(
+        "--mode",
+        choices=("synthetic", "real"),
+        default="synthetic",
+        help="synthetic: procedural midnight radio card; real: light-card grid from real frames",
+    )
+    parser.add_argument(
+        "--before",
+        nargs="+",
+        type=Path,
+        default=None,
+        help="Original frame image paths (used with --mode real)",
+    )
+    parser.add_argument(
+        "--after",
+        nargs="+",
+        type=Path,
+        default=None,
+        help="Fansubbed frame image paths matching --before order (used with --mode real)",
+    )
     parser.add_argument(
         "--fonts-dir",
         type=Path,
@@ -611,6 +725,19 @@ def main() -> int:
         help="Output JPEG path (default: docs/assets/showcase_before_after.jpg)",
     )
     args = parser.parse_args()
+
+    if args.mode == "real":
+        if not args.before or not args.after:
+            print("Error: --before and --after are required in --mode real.", file=sys.stderr)
+            return 2
+        out = generate_real_showcase(
+            before_paths=args.before,
+            after_paths=args.after,
+            out_path=args.out,
+            fonts_dir=resolve_fonts_dir(args.fonts_dir) if args.fonts_dir else None,
+        )
+        print(f"Generated real showcase image: {out}")
+        return 0
 
     fonts_dir = resolve_fonts_dir(args.fonts_dir)
     if not fonts_dir.is_dir():
